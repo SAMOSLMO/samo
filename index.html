@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>타이틀 미정 — 비영리적 팬메이드 게임</title>
+<title>기로의 정원 — 비영리적 팬메이드 게임</title>
 <meta name="description" content="잘 부탁해, 신랑님. 사랑에 빠진 슬레타의 미오리네 공략기. 비영리적 팬메이드 게임.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="타이틀 미정 — 잘 부탁해, 신랑님.">
+<meta property="og:title" content="기로의 정원 — 잘 부탁해, 신랑님.">
 <meta property="og:description" content="사랑에 빠진 슬레타의 미오리네 공략기. 비영리적 팬메이드 게임.">
-<meta property="og:image" content="assets/img/og_image.jpg">
+<meta property="og:image" content="assets/img/og_image.webp">
 <meta name="theme-color" content="#FFF8F4">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SUIT-ExtraBold.woff" as="font" type="font/woff" crossorigin>
@@ -19,7 +19,7 @@
 <header class="nav">
   <a class="logo" href="#top">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="#F4A6BC" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>
-    <span>타이틀 미정</span>
+    <span>기로의 정원</span>
   </a>
   <nav class="menu" aria-label="메뉴">
     <a href="#chara">캐릭터</a>
@@ -35,15 +35,24 @@
       <div class="hero-text">
         <div class="hero-card">
           <span class="badge">비영리적 팬메이드 게임</span>
-          <h1>타이틀 미정</h1>
+          <h1>기로의 정원</h1>
           <p class="lead">잘 부탁해, 신랑님.</p>
           <p class="sub">그 말을 듣는 순간, 슬레타의 마음이 일렁거렸다.<br>사랑에 빠진 슬레타의 미오리네 공략기.</p>
+          <div class="release-area">
+            <p class="release-date" data-release-date>2026년 12월 25일 00:00 (한국 시간) 공개</p>
+            <div class="release-countdown" data-countdown role="timer" aria-label="다운로드 공개까지 남은 시간">
+  <span class="count-unit"><strong data-days>00</strong><small>일</small></span>
+  <span class="count-unit"><strong data-hours>00</strong><small>시간</small></span>
+  <span class="count-unit"><strong data-minutes>00</strong><small>분</small></span>
+  <span class="count-unit"><strong data-seconds>00</strong><small>초</small></span>
+</div>
           <div class="cta-row">
-            <a class="btn-dl" href="https://github.com/SAMOSLMO/samo/releases/latest/download/SAMO.zip">
+            <a class="btn-dl" data-download aria-disabled="true" tabindex="-1">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-              DOWNLOAD
+              <span data-download-label>공개 예정</span>
             </a>
-            <span class="meta">Windows · [용량]</span>
+            <span class="release-status" data-release-status role="status">공개 예정</span>
+          </div>
           </div>
         </div>
       </div>
@@ -100,13 +109,21 @@
   <section id="download" class="wrap section last">
     <div class="dl-box" id="dlBox">
       <svg width="40" height="40" viewBox="0 0 24 24" fill="#E0628C" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>
-      <h2>그러면 지금 당장<br class="br-m"> 공략을 하러 떠나볼까요?</h2>
-      <p class="meta">완전 무료 · Windows · v[버전] · [용량]</p>
-      <a class="btn-dl big" href="https://github.com/SAMOSLMO/samo/releases/latest/download/SAMO.zip">
+      <h2 data-release-heading>다운로드 공개까지</h2>
+      <p class="release-date" data-release-date>2026년 12월 25일 00:00 (한국 시간) 공개</p>
+      <div class="release-countdown" data-countdown role="timer" aria-label="다운로드 공개까지 남은 시간">
+  <span class="count-unit"><strong data-days>00</strong><small>일</small></span>
+  <span class="count-unit"><strong data-hours>00</strong><small>시간</small></span>
+  <span class="count-unit"><strong data-minutes>00</strong><small>분</small></span>
+  <span class="count-unit"><strong data-seconds>00</strong><small>초</small></span>
+</div>
+
+      <a class="btn-dl big" data-download aria-disabled="true" tabindex="-1">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-        SAMO.zip 다운로드
+        <span data-download-label>공개 예정</span>
       </a>
-      <a class="link" href="https://github.com/SAMOSLMO/samo/releases">업데이트 내역 보기</a>
+      <p class="release-status" data-release-status role="status">공개 예정</p>
+      <noscript><p class="release-status">카운트다운과 다운로드 버튼을 이용하려면 JavaScript를 켜 주세요.</p></noscript>
     </div>
   </section>
 </main>
@@ -135,5 +152,6 @@
 })();
 </script>
 
+<script src="assets/js/release.js" defer></script>
 </body>
 </html>
