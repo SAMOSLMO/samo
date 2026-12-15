@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="기로의 정원">
 <meta property="og:description" content="사랑에 빠진 슬레타의 미오리네 공략기. 비영리적 팬메이드 게임.">
-<meta property="og:image" content="assets/img/og_image.webp">
+<meta property="og:image" content="assets/img/og_image.jpg">
 <meta name="theme-color" content="#FFF8F4">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SUIT-ExtraBold.woff" as="font" type="font/woff" crossorigin>
@@ -82,7 +82,7 @@ h1,h2,h3,p{margin:0}
 /* GALLERY */
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .gallery img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:28px}
-.gallery .wide{grid-column:span 2;aspect-ratio:16/7}
+.gallery .wide{grid-column:span 2;aspect-ratio:16/9}
 
 /* DOWNLOAD */
 .dl-box{position:relative;overflow:hidden;background:linear-gradient(135deg,#FFDCE7 0%,#FFF1F5 50%,#DDF4FA 100%);border-radius:40px;padding:64px 40px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
@@ -277,6 +277,59 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 @media(max-width:960px){.hero-corner-logo{right:24px;bottom:20px;width:240px;max-height:140px}}
 @media(max-width:640px){.hero-corner-logo{right:12px;bottom:12px;width:clamp(140px,44vw,190px);max-height:110px}}
 
+
+/* Systems: readable text alongside the unaltered instruction screenshots. */
+.game-systems{margin-top:56px;padding-top:40px;border-top:1px solid #EEDCE4}
+.systems-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.systems-head h3{font-size:30px;line-height:1.4;letter-spacing:-.025em;font-weight:800}
+.systems-head p{font-size:16px;line-height:1.85;color:var(--sub)}
+.system-feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:36px;margin-top:20px;padding:28px;background:#fff;border:1px solid #F1E3EA;border-radius:28px}
+.system-step{display:block;margin-bottom:12px;font-size:13px;font-weight:700;line-height:1.6;color:var(--pink);letter-spacing:.035em}
+.system-copy h4{margin:0 0 16px;font-size:25px;line-height:1.5;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.system-copy p{font-size:15px;line-height:1.9;color:var(--sub);text-wrap:pretty}
+.system-copy p+p{margin-top:10px}
+.system-copy strong{font-weight:700;color:var(--ink)}
+.system-figure{margin:0;min-width:0}
+.system-figure a{display:block;border-radius:16px;overflow:hidden}
+.system-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.systems-caption{margin-top:16px;font-size:13px;line-height:1.7;color:var(--mute);text-align:right}
+.nav-tools{display:flex;align-items:center;gap:18px;min-width:0}
+.music-player{position:relative;display:flex;align-items:center;border:1px solid #E8D8E2;border-radius:999px;background:#fff;flex:none}
+.music-player button{font-family:inherit;font-size:13px;font-weight:700;color:var(--sub);background:none;border:0;cursor:pointer;min-height:44px;line-height:1.4}
+.music-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 12px 8px 14px;border-radius:999px}
+.music-player .music-toggle.is-playing{color:var(--pink)}
+.music-toggle:disabled{cursor:wait;opacity:.65}
+.volume-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:10px;border-radius:999px}
+.music-player button:hover{background:#FFF0F5}
+.music-player button:focus-visible,.volume-panel input:focus-visible,.system-figure a:focus-visible{outline:3px solid var(--blueD);outline-offset:3px}
+.volume-panel{position:absolute;right:0;top:calc(100% + 10px);width:256px;max-width:calc(100vw - 32px);padding:18px 20px 12px;border:1px solid #E8D8E2;border-radius:18px;background:#fff;box-shadow:0 12px 32px #2A23501A;z-index:20}
+.volume-heading{display:flex;justify-content:space-between;gap:16px;font-size:13px;line-height:1.6;color:var(--sub)}
+.volume-heading output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+.volume-panel input{display:block;width:100%;height:44px;margin:4px 0 0;accent-color:var(--pink);cursor:pointer;touch-action:pan-y}
+.music-feedback{position:absolute;right:0;top:calc(100% + 10px);width:256px;max-width:calc(100vw - 32px);padding:12px 16px;background:#fff;border:1px solid #E8D8E2;border-radius:14px;box-shadow:0 8px 24px #2A23501A;font-size:13px;line-height:1.7;color:var(--sub);z-index:19}
+.music-player:has(.volume-panel:not([hidden])) .music-feedback{top:calc(100% + 132px)}
+@media(max-width:960px){
+ .nav-tools{gap:10px}.menu a{padding-left:12px;padding-right:12px}
+ .system-feature{grid-template-columns:1fr;gap:22px;padding:24px}
+ .system-copy h4 br{display:none}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:140px}
+ .nav{flex-wrap:wrap;gap:10px}
+ .nav-tools{width:100%;justify-content:space-between;gap:8px}
+ .music-player button{font-size:13px}
+ .game-systems{margin-top:36px;padding-top:28px}
+ .systems-head{gap:8px;margin-bottom:22px}
+ .systems-head h3{font-size:25px;line-height:1.45}
+ .systems-head p{font-size:15px;line-height:1.85}
+ .system-feature{margin-top:16px;padding:20px;gap:20px;border-radius:22px}
+ .system-copy h4{font-size:22px;line-height:1.5;margin-bottom:12px}
+ .system-copy p{font-size:14px;line-height:1.9}
+ .system-step{font-size:12px;margin-bottom:8px}
+ .system-figure a{border-radius:12px}
+ .systems-caption{text-align:left;font-size:12px}
+}
+
 </style>
 </head>
 <body class="type-refined">
@@ -286,11 +339,25 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
     <svg width="24" height="24" viewBox="0 0 24 24" fill="#F4A6BC" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>
     <span>기로의 정원</span>
   </a>
+  <div class="nav-tools">
   <nav class="menu" aria-label="메뉴">
     <a href="#chara">캐릭터</a>
     <a href="#shots">갤러리</a>
     <a class="menu-dl" href="#download">다운로드</a>
   </nav>
+
+  <div class="music-player" id="musicPlayer">
+    <button class="music-toggle" id="bgmToggle" type="button" aria-label="배경음악 켜기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg><span id="bgmLabel">BGM 켜기</span></button>
+    <button class="volume-toggle" id="volumeToggle" type="button" aria-label="음량 조절" aria-expanded="false" aria-controls="volumePanel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3" fill="currentColor"/><circle cx="16" cy="17" r="3" fill="currentColor"/></svg>
+    </button>
+    <div class="volume-panel" id="volumePanel" hidden>
+      <div class="volume-heading"><label for="bgmVolume">배경음악 음량</label><output id="bgmVolumeValue" for="bgmVolume">40%</output></div>
+      <input id="bgmVolume" type="range" min="0" max="100" step="1" value="40" aria-label="배경음악 음량" aria-valuetext="40퍼센트">
+    </div>
+    <p class="music-feedback" id="bgmFeedback" role="status" hidden></p>
+  </div>
+  </div>
 </header>
 
 <main>
@@ -364,10 +431,45 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
       <h2>게임 화면 미리보기</h2>
     </div>
     <div class="gallery">
-      <img class="wide" src="assets/img/shot_dialogue.webp" alt="대화 화면" width="1280" height="720" loading="lazy">
-      <img src="assets/img/shot_present.webp" alt="카드 제시 화면" width="1280" height="720" loading="lazy">
-      <img src="assets/img/shot_explore.webp" alt="탐색 화면" width="1280" height="720" loading="lazy">
+      <img class="wide" src="assets/img/shot_dialogue.png" alt="온실에서 슬레타와 미오리네가 대화하는 게임 화면" width="1920" height="1080" loading="lazy">
+      <img src="assets/img/shot_present.png" alt="아이템 카드를 선택해 미오리네에게 제시하는 게임 화면" width="1920" height="1080" loading="lazy">
+      <img src="assets/img/shot_title.png" alt="온실에 함께 앉아 있는 슬레타와 미오리네가 등장하는 기로의 정원 타이틀 화면" width="1920" height="1080" loading="lazy">
     </div>
+
+    <section class="game-systems" aria-labelledby="systemsTitle">
+      <div class="systems-head">
+        <span class="eyebrow">GAME SYSTEM</span>
+        <h3 id="systemsTitle">게임 시스템 설명</h3>
+        <p>아이템을 건네고, 반응을 살피며<br class="br-m"> 두 사람의 이야기를 이어 가세요.</p>
+      </div>
+      <article class="system-feature">
+        <div class="system-copy">
+          <span class="system-step">01 · 카드 제시</span>
+          <h4>아이템 카드로<br>이야기를 시작해 보세요</h4>
+          <p>모은 아이템 카드는 <strong>더블 클릭</strong>하거나 미오리네에게 <strong>드래그</strong>해 제시할 수 있어요.</p>
+          <p>어떤 카드를 건네느냐에 따라 미오리네가 어떻게 반응하는지 살펴보세요.</p>
+        </div>
+        <figure class="system-figure">
+          <a href="assets/img/system-present.png" target="_blank" rel="noopener" aria-label="아이템 카드 제시 방법 이미지 크게 보기, 새 탭">
+            <img src="assets/img/system-present.png" alt="아이템 카드를 더블 클릭하거나 미오리네에게 드래그해 제시하는 방법" width="1920" height="1080" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <article class="system-feature system-feature-flow">
+        <div class="system-copy">
+          <span class="system-step">02 · 이야기 진행</span>
+          <h4>반응을 따라<br>다음 장소로 나아가요</h4>
+          <p>미오리네의 반응을 보고 <strong>장소 카드</strong>를 얻을 수 있어요.</p>
+          <p><strong>‘이동한다’ 카드</strong>를 제시한 뒤 장소 카드를 제시하면, 함께 이동하며 다음 이야기로 넘어가요.</p>
+        </div>
+        <figure class="system-figure">
+          <a href="assets/img/system-flow.png" target="_blank" rel="noopener" aria-label="장소 카드를 얻고 이동하는 방법 이미지 크게 보기, 새 탭">
+            <img src="assets/img/system-flow.png" alt="아이템 제시, 미오리네의 반응 확인, 장소 카드 획득, 이동한다 카드와 장소 카드 제시 순서" width="1920" height="1080" loading="lazy">
+          </a>
+        </figure>
+      </article>
+      <p class="systems-caption">설명 이미지를 누르면 크게 볼 수 있어요.</p>
+    </section>
   </section>
 
   <!-- DOWNLOAD -->
@@ -471,5 +573,132 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 
 </script>
 
+<audio id="bgmAudio" src="assets/audio/bgm.mp3" loop preload="none" playsinline></audio>
+<script>
+(function () {
+  'use strict';
+  var audio = document.getElementById('bgmAudio');
+  var toggle = document.getElementById('bgmToggle');
+  var label = document.getElementById('bgmLabel');
+  var volumeToggle = document.getElementById('volumeToggle');
+  var panel = document.getElementById('volumePanel');
+  var slider = document.getElementById('bgmVolume');
+  var output = document.getElementById('bgmVolumeValue');
+  var feedback = document.getElementById('bgmFeedback');
+  if (!audio || !toggle || !slider) return;
+  var context = null;
+  var gain = null;
+  var pending = false;
+  var attempted = false;
+  var volume = 0.4;
+  try {
+    var saved = localStorage.getItem('garden.bgm.volume');
+    if (saved !== null && isFinite(Number(saved))) volume = Math.max(0, Math.min(1, Number(saved)));
+  } catch (error) { /* The player also works when storage is unavailable. */ }
+  function inform(text) {
+    feedback.textContent = text;
+    feedback.hidden = !text;
+  }
+  function render() {
+    var playing = !audio.paused && !audio.ended;
+    toggle.setAttribute('aria-pressed', String(playing));
+    toggle.setAttribute('aria-label', playing ? '배경음악 끄기' : '배경음악 켜기');
+    label.textContent = playing ? 'BGM 끄기' : 'BGM 켜기';
+    toggle.classList.toggle('is-playing', playing);
+    slider.value = String(Math.round(volume * 100));
+    slider.setAttribute('aria-valuetext', Math.round(volume * 100) + '퍼센트');
+    output.textContent = Math.round(volume * 100) + '%';
+    volumeToggle.setAttribute('aria-label', volume === 0 ? '음량 조절, 현재 음소거' : '음량 조절, 현재 ' + Math.round(volume * 100) + '퍼센트');
+  }
+  function applyVolume() {
+    if (gain && context) {
+      audio.volume = 1;
+      gain.gain.setTargetAtTime(volume, context.currentTime, 0.025);
+    } else {
+      audio.volume = volume;
+    }
+    render();
+  }
+  function prepareAudioGraph() {
+    if (context) return;
+    // Local file previews use native playback; hosted pages use Web Audio gain.
+    if (window.location && window.location.protocol === 'file:') return;
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    var nextContext = null;
+    try {
+      nextContext = new AudioContextClass();
+      var nextGain = nextContext.createGain();
+      var source = nextContext.createMediaElementSource(audio);
+      source.connect(nextGain);
+      nextGain.connect(nextContext.destination);
+      nextGain.gain.value = volume;
+      context = nextContext;
+      gain = nextGain;
+      audio.volume = 1;
+    } catch (error) {
+      if (nextContext && nextContext.close) nextContext.close().catch(function () {});
+      audio.volume = volume;
+    }
+  }
+  toggle.addEventListener('click', async function () {
+    if (pending) return;
+    if (!audio.paused) {
+      audio.pause();
+      render();
+      return;
+    }
+    pending = true;
+    attempted = true;
+    toggle.disabled = true;
+    toggle.setAttribute('aria-busy', 'true');
+    inform('');
+    try {
+      // Both resume and play are requested inside the visitor's click gesture.
+      prepareAudioGraph();
+      var resume = context && context.state !== 'running' ? context.resume() : Promise.resolve();
+      await Promise.all([resume, audio.play()]);
+      applyVolume();
+    } catch (error) {
+      audio.pause();
+      inform(error && error.name === 'NotAllowedError' ? '재생하려면 버튼을 다시 눌러 주세요.' : '배경음악을 준비 중입니다.');
+    } finally {
+      pending = false;
+      toggle.disabled = false;
+      toggle.removeAttribute('aria-busy');
+      render();
+    }
+  });
+  slider.addEventListener('input', function () {
+    volume = Math.max(0, Math.min(1, Number(slider.value) / 100));
+    applyVolume();
+    try { localStorage.setItem('garden.bgm.volume', String(volume)); } catch (error) {}
+  });
+  function closePanel(restoreFocus) {
+    panel.hidden = true;
+    volumeToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) volumeToggle.focus();
+  }
+  volumeToggle.addEventListener('click', function () {
+    panel.hidden = !panel.hidden;
+    volumeToggle.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) slider.focus();
+  });
+  document.addEventListener('click', function (event) {
+    if (!panel.hidden && !document.getElementById('musicPlayer').contains(event.target)) closePanel(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !panel.hidden) closePanel(true);
+  });
+  audio.addEventListener('play', render);
+  audio.addEventListener('pause', render);
+  audio.addEventListener('ended', render);
+  audio.addEventListener('error', function () {
+    if (attempted) { audio.pause(); inform('배경음악을 준비 중입니다.'); render(); }
+  });
+  applyVolume();
+})();
+
+</script>
 </body>
 </html>

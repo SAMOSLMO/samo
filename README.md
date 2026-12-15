@@ -1,48 +1,25 @@
-# 기로의 정원 — 최종 적용 파일
+# 기로의 정원 — 게임 시스템 및 배경음악 반영본
+
+기존 디자인과 오른쪽 아래 그림자 로고, 글자 배치, 공개 카운트다운을 유지했습니다.
+GALLERY에서 게임 화면 미리보기 다음에 게임 시스템 설명이 이어집니다.
+첨부한 설명 이미지와 읽기 쉬운 텍스트를 함께 넣었습니다.
+
+## 배경음악 연결
+게임에 사용할 음원을 assets/audio/bgm.mp3에 넣으세요.
+현재 패키지에는 실제 음원은 포함되어 있지 않습니다.
+방문자가 BGM 켜기를 누르면 반복 재생됩니다. 자동으로 재생하지 않습니다.
+BGM 끄기는 재생을 일시 정지하고, 다시 켜면 이어서 재생합니다.
+오른쪽 음량 버튼을 누르면 슬라이더가 열립니다. 0%는 음소거입니다.
+음량 설정은 가능한 브라우저에서 저장합니다. 재생 상태는 자동 복원하지 않습니다.
+모바일에서도 사용할 수 있도록 44px 버튼, 반응형 배치와 Web Audio 음량 조절을 적용했습니다.
+기기 자체의 음소거·출력 음량 설정은 그대로 따릅니다.
 
 ## 적용
-1. 기존 index.html을 이 파일로 교체하세요. 기존 assets 폴더는 유지합니다.
-2. 첨부했던 `Logo_Fin (그림자O).webp`를 `assets/img/`에 넣으세요.
-   로고를 index.html과 같은 폴더에 두어도 불러오도록 보조 경로를 적용했습니다.
-3. GitHub Pages에 변경 파일을 올리세요.
+이 압축 파일에는 기존 이미지와 폰트, PNG 그림자 로고 및 새 설명 이미지가 포함됩니다.
+압축을 푼 폴더의 index.html과 assets 폴더를 사용하세요.
+기존 사이트에 적용할 때도 같은 위치의 파일에 덮어쓸 수 있습니다.
+스타일·스크립트는 index.html에 포함되어 있습니다.
+게임 파일은 GitHub Releases의 기존 SAMO.zip 주소를 사용합니다.
 
-이 패키지는 최종 HTML과 안내 파일을 제공하며, 기존 이미지·폰트 원본은 포함하지 않습니다.
-스타일과 카운트다운 스크립트는 index.html에 포함되어 있어 별도 CSS·JS 교체는 필요 없습니다.
-
-## 반영 사항
-- 브라우저 제목과 공유 제목: 기로의 정원
-- 승인한 SUIT 폰트, 자간·행간·크기·정렬 유지
-- 메인 제목은 텍스트, 그림자 있는 로고는 상단 온실·캐릭터 영역 오른쪽 아래
-- 모바일 로고 크기 축소
-- 검토용 비교·파일 선택 도구 제거
-- 버튼 외부 중복 공개 예정 문구 제거
-- 완전 무료, Windows, 업데이트 내역 보기 문구 제거
-
-## 공개 시각
-2026년 12월 25일 오전 0시, 한국 시간(KST)
-12월 24일에서 25일로 넘어가는 자정입니다.
-해당 시각에 상단·하단 버튼이 새로고침 없이 활성화됩니다.
-
-다운로드 주소:
-https://github.com/SAMOSLMO/samo/releases/latest/download/SAMO.zip
-
-이 HTML은 GitHub Release를 예약 공개하지 않습니다. 공개 시각에 위 주소에서
-게임 파일을 받을 수 있도록 별도로 준비하세요. 브라우저 시간을 기준으로
-버튼을 전환하며, 공개 전 파일 접근 자체를 막는 기능은 아닙니다.
-
-## 기존 폴더 구성
-index.html
-assets/img/bg_greenhouse.webp
-assets/img/suletta_waist.webp
-assets/img/miorine_chin.webp
-assets/img/suletta_relaxed.webp
-assets/img/miorine_arm.webp
-assets/img/shot_dialogue.webp
-assets/img/shot_present.webp
-assets/img/shot_explore.webp
-assets/img/og_image.webp
-assets/img/favicon.svg
-assets/img/Logo_Fin (그림자O).webp
-assets/fonts/SUIT-Regular.woff
-assets/fonts/SUIT-Bold.woff
-assets/fonts/SUIT-ExtraBold.woff
+공개 시각: 2026년 12월 25일 00:00, 한국 시간(KST).
+GitHub 게임 파일 자체의 공개는 별도로 준비해야 합니다.
