@@ -316,7 +316,7 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 @media(max-width:640px){
  html{scroll-padding-top:140px}
  .nav{flex-wrap:wrap;gap:10px}
- .nav-tools{width:100%;justify-content:space-between;gap:8px}
+ .nav-tools{width:100%;justify-content:flex-end;gap:8px}
  .music-player button{font-size:13px}
  .game-systems{margin-top:36px;padding-top:28px}
  .systems-head{gap:8px;margin-bottom:22px}
@@ -340,11 +340,6 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
     <span>기로의 정원</span>
   </a>
   <div class="nav-tools">
-  <nav class="menu" aria-label="메뉴">
-    <a href="#chara">캐릭터</a>
-    <a href="#shots">갤러리</a>
-    <a class="menu-dl" href="#download">다운로드</a>
-  </nav>
 
   <div class="music-player" id="musicPlayer">
     <button class="music-toggle" id="bgmToggle" type="button" aria-label="배경음악 켜기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg><span id="bgmLabel">BGM 켜기</span></button>
@@ -366,7 +361,7 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
     <div class="hero">
       <div class="hero-text">
         <div class="hero-card">
-          <span class="badge">비영리적 팬메이드 게임</span>
+          <span class="badge" lang="en">Non-commercial Fan-made Game</span>
           <h1>기로의 정원</h1>
           <p class="lead">잘 부탁해, 신랑님.</p>
           <p class="sub">그 말을 듣는 순간, 슬레타의 마음이 일렁거렸다.<br>사랑에 빠진 슬레타의 미오리네 공략기.</p>
@@ -431,9 +426,9 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
       <h2>게임 화면 미리보기</h2>
     </div>
     <div class="gallery">
-      <img class="wide" src="assets/img/shot_dialogue.png" alt="온실에서 슬레타와 미오리네가 대화하는 게임 화면" width="1920" height="1080" loading="lazy">
+      <img class="wide" src="assets/img/shot_title.png" alt="온실에 함께 앉아 있는 슬레타와 미오리네가 등장하는 기로의 정원 타이틀 화면" width="1920" height="1080" loading="lazy">
+      <img src="assets/img/shot_dialogue.png" alt="온실에서 슬레타와 미오리네가 대화하는 게임 화면" width="1920" height="1080" loading="lazy">
       <img src="assets/img/shot_present.png" alt="아이템 카드를 선택해 미오리네에게 제시하는 게임 화면" width="1920" height="1080" loading="lazy">
-      <img src="assets/img/shot_title.png" alt="온실에 함께 앉아 있는 슬레타와 미오리네가 등장하는 기로의 정원 타이틀 화면" width="1920" height="1080" loading="lazy">
     </div>
 
     <section class="game-systems" aria-labelledby="systemsTitle">
@@ -573,7 +568,7 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 
 </script>
 
-<audio id="bgmAudio" src="assets/audio/bgm.mp3" loop preload="none" playsinline></audio>
+<audio id="bgmAudio" src="assets/audio/bgm.mp3" autoplay loop preload="auto" playsinline></audio>
 <script>
 (function () {
   'use strict';
@@ -590,6 +585,8 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
   var gain = null;
   var pending = false;
   var attempted = false;
+  var awaitingGesture = true;
+  var userPaused = false;
   var volume = 0.4;
   try {
     var saved = localStorage.getItem('garden.bgm.volume');
@@ -641,34 +638,54 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
       audio.volume = volume;
     }
   }
-  toggle.addEventListener('click', async function () {
-    if (pending) return;
-    if (!audio.paused) {
-      audio.pause();
-      render();
-      return;
-    }
+  async function startPlayback(fromGesture, automatic) {
+    if (pending || userPaused) return;
     pending = true;
     attempted = true;
-    toggle.disabled = true;
+    if (fromGesture) toggle.disabled = true;
     toggle.setAttribute('aria-busy', 'true');
     inform('');
     try {
-      // Both resume and play are requested inside the visitor's click gesture.
-      prepareAudioGraph();
+      // Autoplay first uses native playback. Create/resume Web Audio only
+      // inside a visitor gesture, so a suspended context cannot stall autoplay.
+      if (fromGesture) prepareAudioGraph();
       var resume = context && context.state !== 'running' ? context.resume() : Promise.resolve();
       await Promise.all([resume, audio.play()]);
+      awaitingGesture = false;
       applyVolume();
     } catch (error) {
       audio.pause();
-      inform(error && error.name === 'NotAllowedError' ? '재생하려면 버튼을 다시 눌러 주세요.' : '배경음악을 준비 중입니다.');
+      if (!userPaused) {
+        awaitingGesture = !!(error && error.name === 'NotAllowedError');
+        if (!automatic) inform(awaitingGesture ? '재생하려면 버튼을 다시 눌러 주세요.' : '배경음악을 준비 중입니다.');
+      }
     } finally {
       pending = false;
       toggle.disabled = false;
       toggle.removeAttribute('aria-busy');
       render();
     }
+  }
+  toggle.addEventListener('click', function () {
+    awaitingGesture = false;
+    if (!audio.paused) {
+      userPaused = true;
+      audio.pause();
+      inform('');
+      render();
+      return;
+    }
+    userPaused = false;
+    startPlayback(true, false);
   });
+  function startOnFirstGesture(event) {
+    if (!awaitingGesture || userPaused || pending) return;
+    if (toggle.contains(event.target)) return;
+    if (event.type === 'keydown' && (event.ctrlKey || event.metaKey || event.altKey || (event.key !== 'Enter' && event.key !== ' '))) return;
+    startPlayback(true, true);
+  }
+  document.addEventListener('click', startOnFirstGesture);
+  document.addEventListener('keydown', startOnFirstGesture);
   slider.addEventListener('input', function () {
     volume = Math.max(0, Math.min(1, Number(slider.value) / 100));
     applyVolume();
@@ -680,6 +697,11 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
     if (restoreFocus) volumeToggle.focus();
   }
   volumeToggle.addEventListener('click', function () {
+    if (!audio.paused) {
+      prepareAudioGraph();
+      if (context && context.state !== 'running') context.resume().catch(function () {});
+      applyVolume();
+    }
     panel.hidden = !panel.hidden;
     volumeToggle.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) slider.focus();
@@ -697,6 +719,8 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
     if (attempted) { audio.pause(); inform('배경음악을 준비 중입니다.'); render(); }
   });
   applyVolume();
+  audio.loop = true;
+  startPlayback(false, true);
 })();
 
 </script>
