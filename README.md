@@ -1,31 +1,48 @@
-# 기로의 정원 — 다운로드 공개 설정
+# 기로의 정원 — 최종 적용 파일
 
-공개 시각: **2026년 12월 25일 00:00 (한국 시간, KST)**.
+## 적용
+1. 기존 index.html을 이 파일로 교체하세요. 기존 assets 폴더는 유지합니다.
+2. 첨부했던 `Logo_Fin (그림자O).webp`를 `assets/img/`에 넣으세요.
+   로고를 index.html과 같은 폴더에 두어도 불러오도록 보조 경로를 적용했습니다.
+3. GitHub Pages에 변경 파일을 올리세요.
+
+이 패키지는 최종 HTML과 안내 파일을 제공하며, 기존 이미지·폰트 원본은 포함하지 않습니다.
+스타일과 카운트다운 스크립트는 index.html에 포함되어 있어 별도 CSS·JS 교체는 필요 없습니다.
+
+## 반영 사항
+- 브라우저 제목과 공유 제목: 기로의 정원
+- 승인한 SUIT 폰트, 자간·행간·크기·정렬 유지
+- 메인 제목은 텍스트, 그림자 있는 로고는 상단 온실·캐릭터 영역 오른쪽 아래
+- 모바일 로고 크기 축소
+- 검토용 비교·파일 선택 도구 제거
+- 버튼 외부 중복 공개 예정 문구 제거
+- 완전 무료, Windows, 업데이트 내역 보기 문구 제거
+
+## 공개 시각
+2026년 12월 25일 오전 0시, 한국 시간(KST)
 12월 24일에서 25일로 넘어가는 자정입니다.
+해당 시각에 상단·하단 버튼이 새로고침 없이 활성화됩니다.
 
-## 적용 방법
-이 압축 파일은 기존 사이트에 덮어쓸 **교체 파일**입니다.
-기존 이미지와 폰트는 포함하지 않았으므로 기존 assets/img 및 assets/fonts 폴더를 유지하세요.
-
-- index.html을 교체합니다.
-- assets/css/style.css를 교체합니다.
-- assets/js/release.js를 추가합니다.
-- GitHub Pages에 변경 사항을 올립니다.
-
-상단과 하단의 다운로드 버튼은 공개 전 비활성화되며 남은 시간을 표시합니다.
-공개 시각이 되면 새로고침 없이 두 버튼이 활성화됩니다.
-JavaScript가 꺼져 있으면 버튼은 비활성화된 상태를 유지합니다.
-
-## 게임 파일
-기존 다운로드 주소를 유지했습니다:
+다운로드 주소:
 https://github.com/SAMOSLMO/samo/releases/latest/download/SAMO.zip
 
-공개 시각에 해당 주소에서 SAMO.zip을 받을 수 있도록 Release와 파일을 준비하세요.
-이 코드는 GitHub Release 자체를 예약 발행하지 않습니다.
-브라우저 시계를 기준으로 표시하므로 기기 시간 변경을 통한 우회를 막지는 않습니다.
-공개 전 파일 접근을 막으려면 게임 파일 자체를 공개하지 않아야 합니다.
+이 HTML은 GitHub Release를 예약 공개하지 않습니다. 공개 시각에 위 주소에서
+게임 파일을 받을 수 있도록 별도로 준비하세요. 브라우저 시간을 기준으로
+버튼을 전환하며, 공개 전 파일 접근 자체를 막는 기능은 아닙니다.
 
-## 날짜 변경
-assets/js/release.js의 releaseAt과 index.html의 공개일 안내 두 곳을 함께 변경하세요.
-현재 시각 값: 2026-12-25T00:00:00+09:00
-
+## 기존 폴더 구성
+index.html
+assets/img/bg_greenhouse.webp
+assets/img/suletta_waist.webp
+assets/img/miorine_chin.webp
+assets/img/suletta_relaxed.webp
+assets/img/miorine_arm.webp
+assets/img/shot_dialogue.webp
+assets/img/shot_present.webp
+assets/img/shot_explore.webp
+assets/img/og_image.webp
+assets/img/favicon.svg
+assets/img/Logo_Fin (그림자O).webp
+assets/fonts/SUIT-Regular.woff
+assets/fonts/SUIT-Bold.woff
+assets/fonts/SUIT-ExtraBold.woff

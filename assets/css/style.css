@@ -163,3 +163,24 @@ h1,h2,h3,p{margin:0}
   62%{text-shadow:-5px 0 #FF2E63,5px 0 #3FD0F0}
   70%,100%{text-shadow:none}
 }
+/* RELEASE COUNTDOWN */
+.release-area{display:flex;flex-direction:column;gap:14px}
+.release-date{font-size:14px;line-height:1.6;color:var(--sub)}
+.release-countdown{display:flex;justify-content:center;gap:12px;width:100%;max-width:480px}
+.hero-card .release-countdown{justify-content:flex-start;gap:8px}
+.count-unit{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 12px;background:rgba(255,255,255,.9);border:1px solid rgba(194,65,107,.08);border-radius:22px;box-shadow:0 4px 0 rgba(224,98,140,.08)}
+.count-unit strong{font-size:42px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--pink)}
+.count-unit small{font-size:14px;color:var(--sub)}
+.hero-card .count-unit{padding:12px 6px;border-radius:16px}
+.hero-card .count-unit strong{font-size:28px}
+.release-status{font-size:14px;line-height:1.6;color:var(--sub)}
+.btn-dl[aria-disabled="true"]{background:#C5A5B5;box-shadow:none;cursor:not-allowed}
+.btn-dl[aria-disabled="true"]:hover{filter:none;transform:none}
+[hidden]{display:none!important}
+@media(max-width:640px){
+  .release-countdown{gap:8px}
+  .count-unit{padding:14px 8px;border-radius:18px}
+  .count-unit strong{font-size:32px}
+  .release-date,.release-status{font-size:13px}
+}
+
