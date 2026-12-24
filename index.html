@@ -330,6 +330,7 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
  .systems-caption{text-align:left;font-size:12px}
 }
 
+.android-download{font-size:14px;line-height:1.8;color:var(--sub);margin:0}.android-download a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}.android-download a[aria-disabled="true"]{color:var(--mute);cursor:default;text-decoration:none}.android-download a:focus-visible{outline:3px solid var(--blueD);outline-offset:4px}
 </style>
 </head>
 <body class="type-refined">
@@ -378,6 +379,7 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
               <span data-download-label>공개 예정</span>
             </a>
+<p class="android-download">Android 버전은 여기에서 다운로드하세요.<br><a data-android-download aria-disabled="true" tabindex="-1">APK 다운로드 · 공개 예정</a></p>
           </div>
           </div>
         </div>
@@ -484,6 +486,7 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
         <span data-download-label>공개 예정</span>
       </a>
+<p class="android-download">Android 버전은 여기에서 다운로드하세요.<br><a data-android-download aria-disabled="true" tabindex="-1">APK 다운로드 · 공개 예정</a></p>
       <noscript><p class="release-status">카운트다운과 다운로드 버튼을 이용하려면 JavaScript를 켜 주세요.</p></noscript>
     </div>
   </section>
@@ -514,58 +517,55 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 </script>
 
 <script>
-/* All visitors use the same release instant: Dec 25, 2026, 00:00 KST. */
+/* Windows is primary; Android has a separate APK link. */
 (function () {
   'use strict';
   var releaseAt = Date.parse('2026-12-25T00:00:00+09:00');
-  var downloadUrl = 'https://github.com/SAMOSLMO/samo/releases/latest/download/SAMO.zip';
-  var buttons = document.querySelectorAll('[data-download]');
+  var windowsAsset = {name:'Samo.zip', browser_download_url:'https://github.com/SAMOSLMO/samo/releases/download/test/Samo.zip'};
+  var androidAsset = null;
+  var windowsButtons = document.querySelectorAll('[data-download]');
+  var androidButtons = document.querySelectorAll('[data-android-download]');
   var countdowns = document.querySelectorAll('[data-countdown]');
-  var opened = false;
   function pad(value) { return String(value).padStart(2, '0'); }
-  function update() {
-    var remaining = Math.max(0, Math.ceil((releaseAt - Date.now()) / 1000));
-    if (remaining === 0) {
-      if (!opened) {
-        opened = true;
-        countdowns.forEach(function (el) { el.hidden = true; });
-        document.querySelectorAll('[data-release-date]').forEach(function (el) { el.hidden = true; });
-        var heading = document.querySelector('[data-release-heading]');
-        if (heading) heading.textContent = '그러면 지금 당장 공략을 하러 떠나볼까요?';
-        buttons.forEach(function (button, index) {
-          button.href = downloadUrl;
-          button.removeAttribute('aria-disabled');
-          button.removeAttribute('tabindex');
-          button.querySelector('[data-download-label]').textContent = index === 0 ? 'DOWNLOAD' : 'SAMO.zip 다운로드';
-        });
-      }
-      return;
-    }
-    var values = {
-      days: Math.floor(remaining / 86400),
-      hours: Math.floor(remaining / 3600) % 24,
-      minutes: Math.floor(remaining / 60) % 60,
-      seconds: remaining % 60
-    };
-    countdowns.forEach(function (el) {
-      Object.keys(values).forEach(function (key) {
-        el.querySelector('[data-' + key + ']').textContent = pad(values[key]);
-      });
-    });
+  function renderLink(button, asset, label, released) {
+    var enabled = released && !!asset;
+    if (enabled) { button.href=asset.browser_download_url; button.removeAttribute('aria-disabled'); button.removeAttribute('tabindex'); }
+    else { button.removeAttribute('href'); button.setAttribute('aria-disabled','true'); button.setAttribute('tabindex','-1'); }
+    var text = !released ? label+' · 공개 예정' : asset ? label : label+' · 준비 중';
+    var span=button.querySelector('[data-download-label]');
+    if(span)span.textContent=text; else button.textContent=text;
   }
-  buttons.forEach(function (button) {
-    button.addEventListener('click', function (event) {
-      if (Date.now() < releaseAt) event.preventDefault();
-      else update();
-    });
+  function update() {
+    var remaining = Math.max(0, Math.ceil((releaseAt-Date.now())/1000));
+    var released = remaining===0;
+    countdowns.forEach(function(el){el.hidden=released;});
+    document.querySelectorAll('[data-release-date]').forEach(function(el){el.hidden=released;});
+    var heading=document.querySelector('[data-release-heading]');
+    if(heading&&released)heading.textContent='그러면 지금 당장 공략을 하러 떠나볼까요?';
+    var ext=windowsAsset&&/\.exe$/i.test(windowsAsset.name)?'EXE':'ZIP';
+    windowsButtons.forEach(function(button){renderLink(button,windowsAsset,'Windows 다운로드 ('+ext+')',released);});
+    androidButtons.forEach(function(button){renderLink(button,androidAsset,'APK 다운로드',released);});
+    if(!released){
+      var values={days:Math.floor(remaining/86400),hours:Math.floor(remaining/3600)%24,minutes:Math.floor(remaining/60)%60,seconds:remaining%60};
+      countdowns.forEach(function(el){Object.keys(values).forEach(function(k){el.querySelector('[data-'+k+']').textContent=pad(values[k]);});});
+    }
+  }
+  document.querySelectorAll('[data-download],[data-android-download]').forEach(function(button){
+    button.addEventListener('click',function(event){if(Date.now()<releaseAt||button.getAttribute('aria-disabled')==='true')event.preventDefault();});
   });
-  update();
-  setInterval(update, 1000);
-  document.addEventListener('visibilitychange', update);
-  window.addEventListener('pageshow', update);
+  fetch('https://api.github.com/repos/SAMOSLMO/samo/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(response){if(!response.ok)throw new Error('Release unavailable');return response.json();})
+    .then(function(release){
+      var assets=release.assets||[];
+      var exe=assets.find(function(a){return /\.exe$/i.test(a.name);});
+      var zip=assets.find(function(a){return /^samo.*\.zip$/i.test(a.name);});
+      windowsAsset=exe||zip||null;
+      androidAsset=assets.find(function(a){return /\.apk$/i.test(a.name);})||null;
+      update();
+    }).catch(function(){update();});
+  update();setInterval(update,1000);
+  document.addEventListener('visibilitychange',update);window.addEventListener('pageshow',update);
 })();
-
-
 </script>
 
 <audio id="bgmAudio" src="assets/audio/bgm.mp3" autoplay loop preload="auto" playsinline></audio>
