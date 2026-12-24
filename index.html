@@ -331,6 +331,12 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 }
 
 .android-download{font-size:14px;line-height:1.8;color:var(--sub);margin:0}.android-download a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}.android-download a[aria-disabled="true"]{color:var(--mute);cursor:default;text-decoration:none}.android-download a:focus-visible{outline:3px solid var(--blueD);outline-offset:4px}
+.gallery-video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:28px;background:#181323;box-shadow:0 16px 40px rgba(42,35,80,.10)}
+.gallery-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gallery-video-note{margin:14px 0 0;font-size:14px;line-height:1.8;color:var(--sub)}
+.gallery-video-note a{display:inline-block;margin-left:8px;text-underline-offset:4px}
+.gallery-screen-head{margin-top:56px}
+@media(max-width:640px){.gallery-video{border-radius:18px}.gallery-video-note{font-size:13px}.gallery-screen-head{margin-top:36px}}
 </style>
 </head>
 <body class="type-refined">
@@ -425,6 +431,13 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
   <section id="shots" class="wrap section">
     <div class="sec-head">
       <span class="eyebrow">GALLERY</span>
+      <h2>게임 영상</h2>
+    </div>
+    <div class="gallery-video">
+      <iframe src="https://www.youtube-nocookie.com/embed/jsZeUeajyBw?autoplay=0&amp;playsinline=1&amp;rel=0" title="기로의 정원 게임 영상 — YouTube" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+    </div>
+    <p class="gallery-video-note">재생 버튼을 눌러 영상을 감상하세요. <a href="https://www.youtube.com/watch?v=jsZeUeajyBw" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a></p>
+    <div class="sec-head gallery-screen-head">
       <h2>게임 화면 미리보기</h2>
     </div>
     <div class="gallery">
