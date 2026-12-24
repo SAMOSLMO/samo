@@ -337,6 +337,8 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 .gallery-video-note a{display:inline-block;margin-left:8px;text-underline-offset:4px}
 .gallery-screen-head{margin-top:56px}
 @media(max-width:640px){.gallery-video{border-radius:18px}.gallery-video-note{font-size:13px}.gallery-screen-head{margin-top:36px}}
+.gallery-eyebrow{display:block;margin-bottom:10px}
+[data-release-video][hidden]+.gallery-screen-head{margin-top:0}
 </style>
 </head>
 <body class="type-refined">
@@ -429,14 +431,16 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 
   <!-- GALLERY -->
   <section id="shots" class="wrap section">
+    <span class="eyebrow gallery-eyebrow">GALLERY</span>
+    <div data-release-video hidden>
     <div class="sec-head">
-      <span class="eyebrow">GALLERY</span>
       <h2>게임 영상</h2>
     </div>
     <div class="gallery-video">
-      <iframe src="https://www.youtube-nocookie.com/embed/jsZeUeajyBw?autoplay=0&amp;playsinline=1&amp;rel=0" title="기로의 정원 게임 영상 — YouTube" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+      <iframe data-release-src="https://www.youtube-nocookie.com/embed/jsZeUeajyBw?autoplay=0&amp;playsinline=1&amp;rel=0" title="기로의 정원 게임 영상 — YouTube" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
     </div>
     <p class="gallery-video-note">재생 버튼을 눌러 영상을 감상하세요. <a href="https://www.youtube.com/watch?v=jsZeUeajyBw" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a></p>
+    </div>
     <div class="sec-head gallery-screen-head">
       <h2>게임 화면 미리보기</h2>
     </div>
@@ -551,6 +555,14 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
   function update() {
     var remaining = Math.max(0, Math.ceil((releaseAt-Date.now())/1000));
     var released = remaining===0;
+    document.querySelectorAll('[data-release-video]').forEach(function(area){
+      area.hidden=!released;
+      if(released){
+        area.querySelectorAll('iframe[data-release-src]').forEach(function(frame){
+          if(!frame.getAttribute('src'))frame.setAttribute('src',frame.getAttribute('data-release-src'));
+        });
+      }
+    });
     countdowns.forEach(function(el){el.hidden=released;});
     document.querySelectorAll('[data-release-date]').forEach(function(el){el.hidden=released;});
     var heading=document.querySelector('[data-release-heading]');
