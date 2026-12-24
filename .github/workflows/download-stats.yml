@@ -1,0 +1,204 @@
+name: Download statistics
+on:
+  schedule:
+    - cron: '7 * * * *'
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+concurrency:
+  group: download-statistics
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record GitHub release downloads and build dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          from pathlib import Path
+          import urllib.request
+          
+          UTC = dt.timezone.utc
+          ROOT = Path('.')
+          HISTORY = ROOT / 'download-history.json'
+          
+          
+          def fetch_assets(repo, token):
+              headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'samo-download-statistics'}
+              if token:
+                  headers['Authorization'] = f'Bearer {token}'
+              assets = {}
+              page = 1
+              while True:
+                  url = f'https://api.github.com/repos/{repo}/releases?per_page=100&page={page}'
+                  with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=40) as response:
+                      releases = json.load(response)
+                  for release in releases:
+                      if release['draft']:
+                          continue
+                      asset_page = 1
+                      while True:
+                          url = release['assets_url'] + f'?per_page=100&page={asset_page}'
+                          with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=40) as response:
+                              batch = json.load(response)
+                          for asset in batch:
+                              # Track the game archives, including future versioned Samo ZIPs.
+                              name = asset['name']
+                              if name.lower().startswith('samo') and name.lower().endswith('.zip'):
+                                  assets[str(asset['id'])] = {'name': name, 'tag': release['tag_name'],
+                                      'count': asset['download_count'], 'created_at': asset['created_at']}
+                          if len(batch) < 100:
+                              break
+                          asset_page += 1
+                  if len(releases) < 100:
+                      break
+                  page += 1
+              if not assets:
+                  raise RuntimeError('No public Samo ZIP release asset found; existing history was not changed.')
+              return assets
+          
+          
+          def record(history, assets, now):
+              stamp = now.isoformat(timespec='seconds')
+              if history is None:
+                  return {'schema': 1, 'started_at': stamp, 'assets': assets,
+                          'snapshots': [{'at': stamp, 'increase': 0, 'total': sum(a['count'] for a in assets.values()),
+                                         'baseline': True, 'notes': []}]}
+              previous = history['assets']
+              increase = 0
+              notes = []
+              for asset_id, current in assets.items():
+                  old = previous.get(asset_id)
+                  if old:
+                      difference = current['count'] - old['count']
+                      if difference < 0:
+                          notes.append(current['name'] + ': count decreased; new baseline used')
+                      increase += max(0, difference)
+                  elif current['created_at'] >= history['started_at']:
+                      increase += current['count']
+                  else:
+                      notes.append(current['name'] + ': pre-existing asset added as baseline')
+              # Keep counters of removed assets so totals never lose their known downloads.
+              history['assets'] = {**previous, **assets}
+              last = dt.datetime.fromisoformat(history['snapshots'][-1]['at'])
+              if (now - last).total_seconds() > 7200:
+                  notes.append('Collection gap over two hours; interval cannot be split by date')
+              history['snapshots'].append({'at': stamp, 'increase': increase,
+                  'total': sum(a['count'] for a in history['assets'].values()), 'baseline': False, 'notes': notes})
+              return history
+          
+          
+          PAGE = r'''<!doctype html>
+          <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>다운로드 통계 · 기로의 정원</title>
+          <style>
+          *{box-sizing:border-box}body{margin:0;background:#fff8f4;color:#2a2350;font-family:system-ui,'Malgun Gothic',sans-serif;line-height:1.7}main{max-width:1040px;margin:auto;padding:40px 20px 72px}a{color:#aa315c}h1{font-size:clamp(26px,5vw,38px);margin:20px 0 8px}h2{font-size:20px}.sub,small{color:#625b7b}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}.card,section{background:white;border:1px solid #eddee5;border-radius:20px;padding:22px}.card strong{display:block;font-size:30px;color:#b63561}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}button,select{font:inherit;padding:10px 18px;border:1px solid #dfcbd5;border-radius:12px;background:#fff;color:#2a2350;cursor:pointer}button[aria-pressed=true]{background:#b63561;color:#fff;border-color:#b63561}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1689a5;outline-offset:3px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:13px 10px;border-bottom:1px solid #efe7eb}th{color:#625b7b}td:nth-child(2){font-weight:700}.bar{display:inline-block;background:#e7a6bc;height:9px;border-radius:5px;max-width:200px;min-width:2px}.notice{background:#fff0f4;padding:16px 20px;border-radius:16px;margin:20px 0}.empty{text-align:center;padding:30px}.right{margin-left:auto}.tag{font-size:12px;background:#fff0f4;border-radius:6px;padding:3px 7px}#status{overflow-wrap:anywhere}@media(max-width:700px){.cards{grid-template-columns:1fr 1fr}.card,section{padding:16px}.card strong{font-size:26px}.right{margin-left:0}}@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
+          </style><main>
+          <a href="./">← 기로의 정원 홈페이지</a><h1>다운로드 통계</h1>
+          <p class="sub">Samo 게임 ZIP 파일 · 한국 시간(KST) 기준 · 매시간 자동 기록</p>
+          <p id="status" class="sub" role="status"></p>
+          <div class="cards"><div class="card">누적 다운로드<strong id="total">—</strong><small>수집 전 누적 포함</small></div><div class="card">오늘<strong id="today">—</strong><small>마지막 기록 시점까지</small></div><div class="card">이번 주<strong id="week">—</strong><small>월요일~일요일</small></div><div class="card">이번 달<strong id="month">—</strong><small>달력 기준</small></div></div>
+          <div class="notice">다운로드 <b>횟수</b>이며 중복 없는 인원이나 파일 저장 완료 수가 아닙니다. 기간별 수치는 수집 시작 이후 확인된 증가분입니다. 수집 전 내역은 복원할 수 없습니다. 예약 실행이 지연될 수 있으며, 기록 사이의 증가분은 <b>다음 기록의 날짜에 배정</b>하므로 날짜 경계 부근의 수치는 근사치입니다.</div>
+          <section aria-labelledby="heading"><h2 id="heading">기간별 다운로드</h2>
+          <div class="toolbar" aria-label="집계 단위"><button data-mode="day" aria-pressed="true">일별</button><button data-mode="week" aria-pressed="false">주별</button><button data-mode="month" aria-pressed="false">월별</button><button class="right" id="csv">현재 표 CSV 저장</button></div>
+          <p id="coverage" class="sub"></p><div class="scroll"><table><thead><tr><th scope="col">기간</th><th scope="col">다운로드 증가</th><th scope="col">비교</th><th scope="col">집계 상태</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <p><small>‘일부 기간’은 수집 시작일이 포함되거나 아직 진행 중인 기간입니다. ‘수집 지연’이 있으면 여러 날짜의 증가분이 한 날짜에 포함될 수 있습니다. 기록이 없는 날짜는 0회로 표시하지 않습니다.</small></p></section>
+          <p class="sub"><a href="download-history.json" download>원본 기록 JSON</a> · <a href="https://github.com/SAMOSLMO/samo/actions/workflows/download-stats.yml">자동 수집 실행 내역</a></p>
+          <script>
+          const DATA = __HISTORY__;
+          const dateKST = stamp => new Date(new Date(stamp).getTime()+9*3600000).toISOString().slice(0,10);
+          const shift = (date,n) => new Date(Date.parse(date+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+          function startOfWeek(date){const day=new Date(date+'T00:00:00Z').getUTCDay();return shift(date,-((day+6)%7));}
+          function key(date,mode){return mode==='month'?date.slice(0,7):mode==='week'?startOfWeek(date):date;}
+          const start=dateKST(DATA.started_at),last=DATA.snapshots.at(-1),end=dateKST(last.at);
+          const observations=DATA.snapshots.filter(s=>!s.baseline);
+          const fmt=n=>n.toLocaleString('ko-KR')+'회';
+          document.querySelector('#status').textContent='수집 시작: '+new Date(DATA.started_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST / 마지막 기록: '+new Date(last.at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST';
+          document.querySelector('#total').textContent=fmt(last.total);
+          const stale=Date.now()-new Date(last.at).getTime()>3*3600000;
+          if(stale)document.querySelector('#status').textContent+=' · 업데이트 지연: 자동 수집 실행 내역을 확인하세요.';
+          for(const [id,mode] of [['today','day'],['week','week'],['month','month']]){
+           const current=key(dateKST(new Date()),mode),items=observations.filter(s=>key(dateKST(s.at),mode)===current);
+           document.getElementById(id).textContent=items.length?fmt(items.reduce((a,s)=>a+s.increase,0)):'집계 대기';
+          }
+          let mode='day',visible=[];
+          function render(){
+           const grouped=new Map();
+           for(let d=start;d<=end;d=shift(d,1)){const k=key(d,mode);if(!grouped.has(k))grouped.set(k,{key:k,count:0,samples:0,notes:false});}
+           for(const s of observations){const row=grouped.get(key(dateKST(s.at),mode));row.count+=s.increase;row.samples++;row.notes ||= s.notes.length>0;}
+           visible=[...grouped.values()].reverse();const max=Math.max(1,...visible.map(r=>r.count));
+           const tbody=document.querySelector('#rows');tbody.replaceChildren();
+           for(const r of visible){
+            const tr=document.createElement('tr');const partial=r.key===key(start,mode)||r.key===key(end,mode);
+            r.label=mode==='week'?r.key+' ~ '+shift(r.key,6):r.key;
+            r.status=!r.samples?'기록 없음':r.notes?'수집 지연 / 기준 변경':partial?'일부 기간':'집계됨';
+            for(const text of [r.label,r.samples?fmt(r.count):'—']){const td=document.createElement('td');td.textContent=text;tr.append(td);}
+            const chart=document.createElement('td');if(r.samples){const bar=document.createElement('span');bar.className='bar';bar.style.width=(r.count/max*160)+'px';bar.setAttribute('aria-hidden','true');chart.append(bar);}tr.append(chart);
+            const status=document.createElement('td');status.textContent=r.status;tr.append(status);tbody.append(tr);
+           }
+           document.querySelector('#coverage').textContent='수집 범위: '+start+' ~ '+end+' · 최신 기간부터 표시 · 첫 기록은 기준값이므로 증가분에서 제외';
+           document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+          }
+          document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;render();}));
+          document.querySelector('#csv').addEventListener('click',()=>{
+           const cells=[['기간(KST)','다운로드 증가(회)','집계 상태'],...visible.map(r=>[r.label,r.samples?r.count:'',r.status])];
+           const csv='\ufeff'+cells.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+           const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='samo-downloads-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+          });render();
+          </script></main></html>'''
+          
+          
+          def save(history):
+              payload = json.dumps(history, ensure_ascii=False, indent=2)
+              HISTORY.write_text(payload + '\n', encoding='utf-8')
+              safe = json.dumps(history, ensure_ascii=False).replace('<', '\\u003c')
+              (ROOT / 'download-stats.html').write_text(PAGE.replace('__HISTORY__', safe), encoding='utf-8')
+              index = ROOT / 'index.html'
+              if index.exists():
+                  content = index.read_text(encoding='utf-8')
+                  if 'data-download-stats-link' not in content:
+                      link = '<p style="text-align:center;margin:24px"><a data-download-stats-link href="download-stats.html">日・週・月別ダウンロード統計</a></p>'
+                      link = link.replace('日・週・月別ダウンロード統計', '일별·주별·월별 다운로드 통계 보기')
+                      content = content.replace('</main>', link + '\n</main>', 1)
+                      index.write_text(content, encoding='utf-8')
+          
+          
+          if __name__ == '__main__':
+              assets = fetch_assets(os.environ.get('GITHUB_REPOSITORY', 'SAMOSLMO/samo'), os.environ.get('GH_TOKEN'))
+              history = json.loads(HISTORY.read_text(encoding='utf-8')) if HISTORY.exists() else None
+              history = record(history, assets, dt.datetime.now(UTC))
+              save(history)
+              print('Recorded', history['snapshots'][-1]['total'], 'downloads; snapshots:', len(history['snapshots']))
+          PY
+      - name: Save history in repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add download-history.json download-stats.html index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Update download statistics"
+            git push
+          fi
+      - name: Prepare website
+        run: |
+          mkdir -p /tmp/samo-pages
+          git archive HEAD | tar -x -C /tmp/samo-pages
+          rm -rf /tmp/samo-pages/.github
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/samo-pages
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
