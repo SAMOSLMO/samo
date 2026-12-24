@@ -7,6 +7,12 @@
       "tag": "test",
       "count": 3,
       "created_at": "2026-11-10T11:07:19Z"
+    },
+    "933347052": {
+      "name": "Forkgarden.zip",
+      "tag": "test",
+      "count": 0,
+      "created_at": "2026-12-24T08:41:08Z"
     }
   },
   "snapshots": [
@@ -37,6 +43,15 @@
       "total": 3,
       "baseline": false,
       "notes": []
+    },
+    {
+      "at": "2026-12-24T08:52:39+00:00",
+      "increase": 0,
+      "total": 3,
+      "baseline": false,
+      "notes": [
+        "Collection gap over two hours; interval cannot be split by date"
+      ]
     }
   ]
 }
