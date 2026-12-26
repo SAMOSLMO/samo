@@ -29,13 +29,13 @@
     "933846534": {
       "name": "ForkgardenApk.apk",
       "tag": "test",
-      "count": 464,
+      "count": 482,
       "created_at": "2026-12-24T10:29:33Z"
     },
     "938753905": {
       "name": "Forkgarden.zip",
       "tag": "test",
-      "count": 338,
+      "count": 363,
       "created_at": "2026-12-25T05:33:06Z"
     }
   },
@@ -212,6 +212,15 @@
       "at": "2026-12-26T05:42:12+00:00",
       "increase": 86,
       "total": 1196,
+      "baseline": false,
+      "notes": [
+        "Collection gap over two hours; interval cannot be split by date"
+      ]
+    },
+    {
+      "at": "2026-12-26T12:52:04+00:00",
+      "increase": 43,
+      "total": 1239,
       "baseline": false,
       "notes": [
         "Collection gap over two hours; interval cannot be split by date"
