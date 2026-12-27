@@ -339,6 +339,14 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
 @media(max-width:640px){.gallery-video{border-radius:18px}.gallery-video-note{font-size:13px}.gallery-screen-head{margin-top:36px}}
 .gallery-eyebrow{display:block;margin-bottom:10px}
 [data-release-video][hidden]+.gallery-screen-head{margin-top:0}
+
+/* A quiet secondary link to the soundtrack playlist. */
+.hero-download-extras{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;width:100%}
+.hero-download-extras .android-download{flex:1 1 200px}
+.bgm-playlist{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;min-height:44px;max-width:100%;padding:10px 16px;border:1px solid #D98BA1;border-radius:999px;background:#FFF1F5;color:#A9365B;font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.bgm-playlist:hover{background:#FFE4EC;border-color:#C2416B;color:#992E52}
+.bgm-playlist:focus-visible{outline:3px solid var(--blueD);outline-offset:4px}
+@media(max-width:640px){.hero-download-extras{flex-direction:column;align-items:flex-start;gap:10px}.hero-download-extras .android-download{flex:0 1 auto}.bgm-playlist{font-size:13px;padding:10px 15px}}
 </style>
 </head>
 <body class="type-refined">
@@ -387,7 +395,10 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
               <span data-download-label>공개 예정</span>
             </a>
+<div class="hero-download-extras">
 <p class="android-download">Android 버전은 여기에서 다운로드하세요.<br><a data-android-download aria-disabled="true" tabindex="-1">APK 다운로드 · 공개 예정</a></p>
+<a class="bgm-playlist" id="bgmPlaylist" href="https://youtube.com/playlist?list=PLQLnatH7GOM0&amp;si=cubHJ0gQEAn1VQDp" target="_blank" rel="noopener noreferrer" aria-label="BGM Playlist — YouTube에서 듣기, 새 탭"><svg width="20" height="16" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="24" height="18" rx="5"/><path d="m10 5 6 4-6 4Z" fill="#fff"/></svg><span lang="en">BGM Playlist</span><span aria-hidden="true">↗</span></a>
+</div>
           </div>
           </div>
         </div>
@@ -702,6 +713,14 @@ body.type-refined{line-height:1.65;letter-spacing:0;font-synthesis:none}
     }
     userPaused = false;
     startPlayback(true, false);
+  });
+  var playlist = document.getElementById('bgmPlaylist');
+  if (playlist) playlist.addEventListener('click', function () {
+    userPaused = true;
+    awaitingGesture = false;
+    audio.pause();
+    inform('');
+    render();
   });
   function startOnFirstGesture(event) {
     if (!awaitingGesture || userPaused || pending) return;
