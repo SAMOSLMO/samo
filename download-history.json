@@ -35,7 +35,7 @@
     "938753905": {
       "name": "Forkgarden.zip",
       "tag": "test",
-      "count": 447,
+      "count": 450,
       "created_at": "2026-12-25T05:33:06Z"
     }
   },
@@ -282,6 +282,15 @@
       "at": "2026-12-27T16:03:28+00:00",
       "increase": 17,
       "total": 1379,
+      "baseline": false,
+      "notes": [
+        "Collection gap over two hours; interval cannot be split by date"
+      ]
+    },
+    {
+      "at": "2026-12-27T19:31:36+00:00",
+      "increase": 3,
+      "total": 1382,
       "baseline": false,
       "notes": [
         "Collection gap over two hours; interval cannot be split by date"
