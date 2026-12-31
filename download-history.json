@@ -444,6 +444,15 @@
       "notes": [
         "Collection gap over two hours; interval cannot be split by date"
       ]
+    },
+    {
+      "at": "2026-12-31T21:16:26+00:00",
+      "increase": 0,
+      "total": 1552,
+      "baseline": false,
+      "notes": [
+        "Collection gap over two hours; interval cannot be split by date"
+      ]
     }
   ]
 }
